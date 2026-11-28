@@ -1,0 +1,71 @@
+name: Lab 5 CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lab5-fastapi-serving/**"
+      - ".github/workflows/lab5-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "lab5-fastapi-serving/**"
+      - ".github/workflows/lab5-ci.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab5-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    defaults:
+      run:
+        working-directory: lab5-fastapi-serving
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ruff==0.17.3
+      - name: Lint
+        run: ruff check .
+      - name: Train the model
+        run: python -m src.train
+      - name: Run tests
+        run: python -m pytest -q
+
+  serve-and-docker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab5-fastapi-serving
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Train the model
+        run: python -m src.train
+      - name: Serve check against a live server
+        run: python scripts/serve_check.py --out /tmp/serve_check.json
+      - name: Build the Docker image
+        working-directory: ${{ github.workspace }}
+        run: docker build -t lab5-serving lab5-fastapi-serving
