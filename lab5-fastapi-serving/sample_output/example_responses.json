@@ -1,0 +1,88 @@
+{
+  "health": {
+    "status_code": 200,
+    "body": {
+      "status": "ok",
+      "model_name": "adult-income-classifier",
+      "model_version": "1.0.0",
+      "algorithm": "hist_gradient_boosting"
+    }
+  },
+  "predict_low_income_profile": {
+    "status_code": 200,
+    "body": {
+      "label": "<=50K",
+      "income_over_50k": false,
+      "probability": 0.002385,
+      "threshold": 0.5,
+      "model_name": "adult-income-classifier",
+      "model_version": "1.0.0"
+    }
+  },
+  "predict_high_income_profile": {
+    "status_code": 200,
+    "body": {
+      "label": ">50K",
+      "income_over_50k": true,
+      "probability": 0.99871,
+      "threshold": 0.5,
+      "model_name": "adult-income-classifier",
+      "model_version": "1.0.0"
+    }
+  },
+  "predict_batch": {
+    "status_code": 200,
+    "body": {
+      "predictions": [
+        {
+          "label": "<=50K",
+          "income_over_50k": false,
+          "probability": 0.002385,
+          "threshold": 0.5,
+          "model_name": "adult-income-classifier",
+          "model_version": "1.0.0"
+        },
+        {
+          "label": ">50K",
+          "income_over_50k": true,
+          "probability": 0.99871,
+          "threshold": 0.5,
+          "model_name": "adult-income-classifier",
+          "model_version": "1.0.0"
+        }
+      ],
+      "count": 2
+    }
+  },
+  "predict_invalid": {
+    "status_code": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "greater_than_equal",
+          "loc": [
+            "body",
+            "age"
+          ],
+          "msg": "Input should be greater than or equal to 17",
+          "input": 12,
+          "ctx": {
+            "ge": 17
+          }
+        },
+        {
+          "type": "literal_error",
+          "loc": [
+            "body",
+            "workclass"
+          ],
+          "msg": "Input should be 'Federal-gov', 'Local-gov', 'Never-worked', 'Private', 'Self-emp-inc', 'Self-emp-not-inc', 'State-gov', 'Unknown' or 'Without-pay'",
+          "input": "Martian-gov",
+          "ctx": {
+            "expected": "'Federal-gov', 'Local-gov', 'Never-worked', 'Private', 'Self-emp-inc', 'Self-emp-not-inc', 'State-gov', 'Unknown' or 'Without-pay'"
+          }
+        }
+      ]
+    }
+  }
+}

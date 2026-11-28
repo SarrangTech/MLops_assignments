@@ -1,0 +1,9 @@
+$ python -m src.train
+train rows: 34189  validation rows: 7326  test rows: 7327
+candidate logistic_regression: validation ROC AUC 0.9098
+candidate random_forest: validation ROC AUC 0.8973
+candidate hist_gradient_boosting: validation ROC AUC 0.9307
+selected on validation: hist_gradient_boosting
+test metrics (scored once): {"roc_auc": 0.9265, "accuracy": 0.8724, "precision": 0.779, "recall": 0.6515, "f1": 0.7095, "confusion_matrix": [[5250, 324], [611, 1142]]}
+wrote /home/hatch/workspace/lab5/build/lab5-fastapi-serving/artifacts/model.joblib
+wrote /home/hatch/workspace/lab5/build/lab5-fastapi-serving/artifacts/model_card.json

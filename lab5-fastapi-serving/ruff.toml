@@ -1,0 +1,6 @@
+# Lint configuration for this folder.
+# `src`, `app`, `tests` and `scripts` are this project's own packages.
+[lint]
+extend-select = ["I"]
+[lint.isort]
+known-first-party = ["src", "app", "tests", "scripts"]

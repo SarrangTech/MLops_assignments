@@ -1,0 +1,68 @@
+{
+  "model_name": "adult-income-classifier",
+  "model_version": "1.0.0",
+  "algorithm": "hist_gradient_boosting",
+  "trained_at_utc": "2026-11-28T00:09:39Z",
+  "decision_threshold": 0.5,
+  "dataset": {
+    "name": "Adult (Census Income)",
+    "source": "OpenML dataset 'adult', version 2",
+    "splits": {
+      "train": {
+        "rows": 34189,
+        "positive_rate": 0.2393
+      },
+      "validation": {
+        "rows": 7326,
+        "positive_rate": 0.2393
+      },
+      "test": {
+        "rows": 7327,
+        "positive_rate": 0.2393
+      }
+    }
+  },
+  "features": {
+    "numeric": [
+      "age",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week"
+    ],
+    "categorical": [
+      "workclass",
+      "education",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native-country"
+    ]
+  },
+  "validation_roc_auc_by_candidate": {
+    "logistic_regression": 0.9098,
+    "random_forest": 0.8973,
+    "hist_gradient_boosting": 0.9307
+  },
+  "test_metrics": {
+    "roc_auc": 0.9265,
+    "accuracy": 0.8724,
+    "precision": 0.779,
+    "recall": 0.6515,
+    "f1": 0.7095,
+    "confusion_matrix": [
+      [
+        5250,
+        324
+      ],
+      [
+        611,
+        1142
+      ]
+    ]
+  },
+  "library_versions": {
+    "scikit-learn": "1.5.2"
+  }
+}

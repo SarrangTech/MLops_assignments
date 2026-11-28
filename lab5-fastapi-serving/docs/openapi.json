@@ -1,0 +1,468 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Lab 5 - Adult Income Classifier Serving",
+    "description": "Serves the Adult (Census Income) classifier trained by src.train: predicts whether a person's income exceeds $50K.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Root  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model-info": {
+      "get": {
+        "summary": "Model Info",
+        "operationId": "model_info_model_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Model Info Model Info Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict": {
+      "post": {
+        "summary": "Predict",
+        "operationId": "predict_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncomeFeatures"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Prediction"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict/batch": {
+      "post": {
+        "summary": "Predict Batch",
+        "operationId": "predict_batch_predict_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchPredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchPredictResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BatchPredictRequest": {
+        "properties": {
+          "instances": {
+            "items": {
+              "$ref": "#/components/schemas/IncomeFeatures"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Instances"
+          }
+        },
+        "type": "object",
+        "required": [
+          "instances"
+        ],
+        "title": "BatchPredictRequest"
+      },
+      "BatchPredictResponse": {
+        "properties": {
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/Prediction"
+            },
+            "type": "array",
+            "title": "Predictions"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "predictions",
+          "count"
+        ],
+        "title": "BatchPredictResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IncomeFeatures": {
+        "properties": {
+          "age": {
+            "type": "integer",
+            "maximum": 90.0,
+            "minimum": 17.0,
+            "title": "Age",
+            "description": "Age in years"
+          },
+          "workclass": {
+            "type": "string",
+            "enum": [
+              "Federal-gov",
+              "Local-gov",
+              "Never-worked",
+              "Private",
+              "Self-emp-inc",
+              "Self-emp-not-inc",
+              "State-gov",
+              "Unknown",
+              "Without-pay"
+            ],
+            "title": "Workclass"
+          },
+          "education": {
+            "type": "string",
+            "enum": [
+              "10th",
+              "11th",
+              "12th",
+              "1st-4th",
+              "5th-6th",
+              "7th-8th",
+              "9th",
+              "Assoc-acdm",
+              "Assoc-voc",
+              "Bachelors",
+              "Doctorate",
+              "HS-grad",
+              "Masters",
+              "Preschool",
+              "Prof-school",
+              "Some-college"
+            ],
+            "title": "Education"
+          },
+          "marital_status": {
+            "type": "string",
+            "enum": [
+              "Divorced",
+              "Married-AF-spouse",
+              "Married-civ-spouse",
+              "Married-spouse-absent",
+              "Never-married",
+              "Separated",
+              "Widowed"
+            ],
+            "title": "Marital Status"
+          },
+          "occupation": {
+            "type": "string",
+            "enum": [
+              "Adm-clerical",
+              "Armed-Forces",
+              "Craft-repair",
+              "Exec-managerial",
+              "Farming-fishing",
+              "Handlers-cleaners",
+              "Machine-op-inspct",
+              "Other-service",
+              "Priv-house-serv",
+              "Prof-specialty",
+              "Protective-serv",
+              "Sales",
+              "Tech-support",
+              "Transport-moving",
+              "Unknown"
+            ],
+            "title": "Occupation"
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "Husband",
+              "Not-in-family",
+              "Other-relative",
+              "Own-child",
+              "Unmarried",
+              "Wife"
+            ],
+            "title": "Relationship"
+          },
+          "race": {
+            "type": "string",
+            "enum": [
+              "Amer-Indian-Eskimo",
+              "Asian-Pac-Islander",
+              "Black",
+              "Other",
+              "White"
+            ],
+            "title": "Race"
+          },
+          "sex": {
+            "type": "string",
+            "enum": [
+              "Female",
+              "Male"
+            ],
+            "title": "Sex"
+          },
+          "capital_gain": {
+            "type": "integer",
+            "maximum": 99999.0,
+            "minimum": 0.0,
+            "title": "Capital Gain"
+          },
+          "capital_loss": {
+            "type": "integer",
+            "maximum": 4356.0,
+            "minimum": 0.0,
+            "title": "Capital Loss"
+          },
+          "hours_per_week": {
+            "type": "integer",
+            "maximum": 99.0,
+            "minimum": 1.0,
+            "title": "Hours Per Week"
+          },
+          "native_country": {
+            "type": "string",
+            "enum": [
+              "Cambodia",
+              "Canada",
+              "China",
+              "Columbia",
+              "Cuba",
+              "Dominican-Republic",
+              "Ecuador",
+              "El-Salvador",
+              "England",
+              "France",
+              "Germany",
+              "Greece",
+              "Guatemala",
+              "Haiti",
+              "Holand-Netherlands",
+              "Honduras",
+              "Hong",
+              "Hungary",
+              "India",
+              "Iran",
+              "Ireland",
+              "Italy",
+              "Jamaica",
+              "Japan",
+              "Laos",
+              "Mexico",
+              "Nicaragua",
+              "Outlying-US(Guam-USVI-etc)",
+              "Peru",
+              "Philippines",
+              "Poland",
+              "Portugal",
+              "Puerto-Rico",
+              "Scotland",
+              "South",
+              "Taiwan",
+              "Thailand",
+              "Trinadad&Tobago",
+              "United-States",
+              "Unknown",
+              "Vietnam",
+              "Yugoslavia"
+            ],
+            "title": "Native Country"
+          }
+        },
+        "type": "object",
+        "required": [
+          "age",
+          "workclass",
+          "education",
+          "marital_status",
+          "occupation",
+          "relationship",
+          "race",
+          "sex",
+          "capital_gain",
+          "capital_loss",
+          "hours_per_week",
+          "native_country"
+        ],
+        "title": "IncomeFeatures",
+        "description": "One census record to score. Field names are snake_case; the\ntranslation to dataset column names happens in src.features."
+      },
+      "Prediction": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "'>50K' or '<=50K'"
+          },
+          "income_over_50k": {
+            "type": "boolean",
+            "title": "Income Over 50K"
+          },
+          "probability": {
+            "type": "number",
+            "title": "Probability",
+            "description": "Model probability of >50K"
+          },
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          },
+          "model_name": {
+            "type": "string",
+            "title": "Model Name"
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "income_over_50k",
+          "probability",
+          "threshold",
+          "model_name",
+          "model_version"
+        ],
+        "title": "Prediction"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

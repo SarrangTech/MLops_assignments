@@ -1,0 +1,34 @@
+{
+  "health": {
+    "status": "ok",
+    "model_name": "adult-income-classifier",
+    "model_version": "1.0.0",
+    "algorithm": "hist_gradient_boosting"
+  },
+  "request": {
+    "age": 35,
+    "capital_gain": 0,
+    "capital_loss": 0,
+    "hours_per_week": 40,
+    "workclass": "Private",
+    "education": "HS-grad",
+    "marital_status": "Married-civ-spouse",
+    "occupation": "Transport-moving",
+    "relationship": "Husband",
+    "race": "White",
+    "sex": "Male",
+    "native_country": "United-States"
+  },
+  "http_prediction": {
+    "label": "<=50K",
+    "income_over_50k": false,
+    "probability": 0.181726,
+    "threshold": 0.5,
+    "model_name": "adult-income-classifier",
+    "model_version": "1.0.0"
+  },
+  "in_process_probability": 0.181726,
+  "max_abs_diff": 1.9545552626398788e-07,
+  "tolerance": 1e-06,
+  "status": "pass"
+}

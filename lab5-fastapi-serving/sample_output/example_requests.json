@@ -1,0 +1,76 @@
+{
+  "predict_low_income_profile": {
+    "age": 25,
+    "workclass": "Private",
+    "education": "HS-grad",
+    "marital_status": "Never-married",
+    "occupation": "Handlers-cleaners",
+    "relationship": "Own-child",
+    "race": "Black",
+    "sex": "Female",
+    "capital_gain": 0,
+    "capital_loss": 0,
+    "hours_per_week": 35,
+    "native_country": "United-States"
+  },
+  "predict_high_income_profile": {
+    "age": 50,
+    "workclass": "Self-emp-inc",
+    "education": "Masters",
+    "marital_status": "Married-civ-spouse",
+    "occupation": "Exec-managerial",
+    "relationship": "Husband",
+    "race": "White",
+    "sex": "Male",
+    "capital_gain": 15024,
+    "capital_loss": 0,
+    "hours_per_week": 60,
+    "native_country": "United-States"
+  },
+  "predict_batch": {
+    "instances": [
+      {
+        "age": 25,
+        "workclass": "Private",
+        "education": "HS-grad",
+        "marital_status": "Never-married",
+        "occupation": "Handlers-cleaners",
+        "relationship": "Own-child",
+        "race": "Black",
+        "sex": "Female",
+        "capital_gain": 0,
+        "capital_loss": 0,
+        "hours_per_week": 35,
+        "native_country": "United-States"
+      },
+      {
+        "age": 50,
+        "workclass": "Self-emp-inc",
+        "education": "Masters",
+        "marital_status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "Husband",
+        "race": "White",
+        "sex": "Male",
+        "capital_gain": 15024,
+        "capital_loss": 0,
+        "hours_per_week": 60,
+        "native_country": "United-States"
+      }
+    ]
+  },
+  "predict_invalid": {
+    "age": 12,
+    "workclass": "Martian-gov",
+    "education": "HS-grad",
+    "marital_status": "Never-married",
+    "occupation": "Handlers-cleaners",
+    "relationship": "Own-child",
+    "race": "Black",
+    "sex": "Female",
+    "capital_gain": 0,
+    "capital_loss": 0,
+    "hours_per_week": 35,
+    "native_country": "United-States"
+  }
+}
