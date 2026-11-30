@@ -12,6 +12,7 @@ split and saved, together with a model card, under artifacts/:
 Run from the project root:  python -m src.train
 """
 
+import hashlib
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -32,7 +33,7 @@ from sklearn.metrics import (
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from src.data import describe_splits, load_splits
+from src.data import DATA_PATH, describe_splits, load_splits
 from src.features import CATEGORICAL_FEATURES, FEATURE_COLUMNS, NUMERIC_FEATURES
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +95,13 @@ def build_candidates() -> dict[str, Pipeline]:
     }
 
 
+def snapshot_sha256() -> str | None:
+    """Checksum of the pinned dataset snapshot, if it is present."""
+    if not DATA_PATH.exists():
+        return None
+    return hashlib.sha256(DATA_PATH.read_bytes()).hexdigest()
+
+
 def classification_metrics(y_true, y_probability) -> dict:
     """Thresholded and ranking metrics for one scored split."""
     y_predicted = (y_probability >= DECISION_THRESHOLD).astype(int)
@@ -147,6 +155,8 @@ def main() -> None:
         "dataset": {
             "name": "Adult (Census Income)",
             "source": "OpenML dataset 'adult', version 2",
+            "snapshot_file": "data/adult.csv",
+            "snapshot_sha256": snapshot_sha256(),
             "splits": describe_splits(splits),
         },
         "features": {

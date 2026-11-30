@@ -1,10 +1,18 @@
 """Dataset loading, cleaning and splitting for the Adult income task.
 
+The dataset is pinned as a snapshot at data/adult.csv (taken from
+OpenML 'adult' version 2 on 2026-11-27; sha256 recorded in the model
+card at training time), so training runs are reproducible and need
+no network. If the snapshot file is missing, load_raw falls back to
+downloading from OpenML.
+
 The split is stratified and seeded so every run of the training
 pipeline, local or in CI, works on identical rows: 70% train,
 15% validation (used for model selection), 15% test (scored once,
 after selection).
 """
+
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -21,9 +29,14 @@ from src.features import (
 RANDOM_SEED = 42
 MISSING_CATEGORY = "Unknown"
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+DATA_PATH = PROJECT_ROOT / "data" / "adult.csv"
+
 
 def load_raw() -> pd.DataFrame:
-    """Download (or read from the local OpenML cache) the raw frame."""
+    """Read the pinned snapshot, or download from OpenML if absent."""
+    if DATA_PATH.exists():
+        return pd.read_csv(DATA_PATH)
     dataset = fetch_openml("adult", version=2, as_frame=True, parser="auto")
     return dataset.frame.copy()
 

@@ -21,7 +21,7 @@ that compares HTTP predictions against in-process ones.
 | Course lab module (FastAPI_Labs) | Where it is implemented here |
 |---|---|
 | Train a classifier and save the model (`src/train.py`, `model/iris_model.pkl`) | `src/train.py` fits three candidate pipelines, selects one on validation ROC AUC, scores it once on the test split, and saves `artifacts/model.joblib` plus `artifacts/model_card.json` |
-| Data handling for the model (`src/data.py`) | `src/data.py`: OpenML download, cleaning (missing categories become an explicit `Unknown` category), seeded stratified 70/15/15 split |
+| Data handling for the model (`src/data.py`) | `src/data.py`: pinned dataset snapshot at `data/adult.csv`, cleaning (missing categories become an explicit `Unknown` category), seeded stratified 70/15/15 split |
 | Serve the model with FastAPI (`src/main.py`) | `app/main.py`: the model is loaded once in the app lifespan; endpoints `/`, `/health`, `/model-info`, `/predict`, `/predict/batch` |
 | Request handling and prediction (`src/predict.py`) | `app/schemas.py`: Pydantic request/response models generated from the feature contract in `src/features.py`; invalid categories, out-of-range numbers and missing fields are rejected with 422 before scoring |
 | Interactive API documentation at `/docs` | Served by FastAPI at `/docs`; the generated OpenAPI specification from a live run is captured at `docs/openapi.json` |
@@ -58,9 +58,11 @@ pip install -r requirements.txt
 
 Pinned versions that matter: fastapi 0.115.6, uvicorn 0.34.0,
 pydantic 2.10.4, scikit-learn 1.5.2, pandas 2.2.3, numpy 1.26.4,
-pytest 8.3.4. The first training run downloads the dataset from
-OpenML and caches it under `~/scikit_learn_data`; later runs use
-the cache.
+pytest 8.3.4. No network is needed: the dataset ships in the repo
+as a pinned snapshot (`data/adult.csv`, taken from OpenML 'adult'
+version 2 on 2026-11-27; its sha256 is recorded in the model card
+on every training run). If the snapshot file is deleted, training
+falls back to downloading the dataset from OpenML.
 
 ## Run steps
 
@@ -187,6 +189,7 @@ serve check and builds the Docker image.
 
 ```
 lab5-fastapi-serving/
+  data/       adult.csv (pinned dataset snapshot, 48,842 rows)
   src/        features.py (contract), data.py (load/clean/split), train.py
   app/        main.py (FastAPI service), schemas.py (request/response models)
   tests/      test_api.py, test_training.py

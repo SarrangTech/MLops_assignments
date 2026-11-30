@@ -2,11 +2,13 @@
   "model_name": "adult-income-classifier",
   "model_version": "1.0.0",
   "algorithm": "hist_gradient_boosting",
-  "trained_at_utc": "2026-11-28T00:09:39Z",
+  "trained_at_utc": "2026-11-30T19:38:36Z",
   "decision_threshold": 0.5,
   "dataset": {
     "name": "Adult (Census Income)",
     "source": "OpenML dataset 'adult', version 2",
+    "snapshot_file": "data/adult.csv",
+    "snapshot_sha256": "8f970e20c9991979ec0a9ccb65ce97543d678709a2c6f8ef23f7fb32f40adddc",
     "splits": {
       "train": {
         "rows": 34189,
