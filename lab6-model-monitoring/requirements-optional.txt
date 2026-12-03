@@ -1,0 +1,4 @@
+# Optional cross-check tooling only (scripts/evidently_check.py).
+# The core pipeline and CI do not depend on this.
+-r requirements.txt
+evidently==0.4.40

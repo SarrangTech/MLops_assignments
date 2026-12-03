@@ -1,0 +1,18 @@
+$ python -m src.run_monitoring
+batch  0: CRITICAL AUC 0.5819 (drop +0.2305) drifted 43% pred PSI 0.132
+batch  1: CRITICAL AUC 0.8144 (drop -0.0020) drifted 71% pred PSI 0.186
+batch  2: CRITICAL AUC 0.8499 (drop -0.0375) drifted 71% pred PSI 0.298
+batch  3: CRITICAL AUC 0.7780 (drop +0.0344) drifted 57% pred PSI 0.463
+batch  4: CRITICAL AUC 0.7566 (drop +0.0558) drifted 71% pred PSI 0.335
+batch  5: CRITICAL AUC 0.7288 (drop +0.0836) drifted 71% pred PSI 1.892
+batch  6: CRITICAL AUC 0.7247 (drop +0.0877) drifted 71% pred PSI 1.490
+batch  7: CRITICAL AUC 0.6266 (drop +0.1858) drifted 57% pred PSI 0.236
+batch  8: CRITICAL AUC 0.7598 (drop +0.0526) drifted 43% pred PSI 0.218
+batch  9: STABLE   AUC 0.8125 (drop -0.0001) drifted 29% pred PSI 0.199
+batch 10: WARNING  AUC 0.8645 (drop -0.0521) drifted 43% pred PSI 0.883
+batch 11: WARNING  AUC 0.9373 (drop -0.1249) drifted 29% pred PSI 1.322
+batch 12: WARNING  AUC 0.8979 (drop -0.0855) drifted 43% pred PSI 0.824
+batch 13: WARNING  AUC 0.8291 (drop -0.0167) drifted 43% pred PSI 0.596
+batch 14: WARNING  AUC 0.8106 (drop +0.0018) drifted 43% pred PSI 0.678
+retraining recommended: True
+wrote reports to /home/hatch/workspace/lab6/build/lab6-model-monitoring/reports

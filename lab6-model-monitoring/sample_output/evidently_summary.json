@@ -1,0 +1,9 @@
+{
+  "comparison": "reference window vs final production batch",
+  "reference_rows": 4532,
+  "current_rows": 1488,
+  "dataset_drift": true,
+  "drift_share": 0.5,
+  "number_of_columns": 7,
+  "number_of_drifted_columns": 5
+}

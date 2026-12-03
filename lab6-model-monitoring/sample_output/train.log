@@ -1,0 +1,8 @@
+$ python -m src.train
+candidate logistic_regression: validation ROC AUC 0.8939
+candidate random_forest: validation ROC AUC 0.8034
+candidate hist_gradient_boosting: validation ROC AUC 0.8220
+selected on validation: logistic_regression
+reference window metrics: {'roc_auc': 0.8124, 'accuracy': 0.7271, 'log_loss': 1.1526}
+wrote /home/hatch/workspace/lab6/build/lab6-model-monitoring/artifacts/model.joblib
+wrote /home/hatch/workspace/lab6/build/lab6-model-monitoring/artifacts/model_card.json

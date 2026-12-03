@@ -1,0 +1,16 @@
+batch,rows,time_start,time_end,status,roc_auc,accuracy,log_loss,auc_drop,drifted_share,drifted_features,prediction_psi,positive_rate,consecutive_critical,retraining_recommended
+0,1512,0.4564,0.4608,CRITICAL,0.5819,0.6495,1.9829,0.2305,0.4286,nswdemand;nswprice;vicprice,0.1316,0.3975,1,False
+1,1512,0.4608,0.4656,CRITICAL,0.8144,0.7474,0.9567,-0.002,0.7143,nswdemand;nswprice;transfer;vicdemand;vicprice,0.1858,0.3935,2,True
+2,1512,0.4656,0.47,CRITICAL,0.8499,0.6369,1.221,-0.0375,0.7143,nswdemand;nswprice;transfer;vicdemand;vicprice,0.2982,0.418,3,True
+3,1512,0.47,0.4744,CRITICAL,0.778,0.6303,1.9958,0.0344,0.5714,nswdemand;nswprice;vicdemand;vicprice,0.4632,0.3988,4,True
+4,1512,0.4745,0.868,CRITICAL,0.7566,0.6733,1.8585,0.0558,0.7143,nswdemand;nswprice;transfer;vicdemand;vicprice,0.3348,0.4134,5,True
+5,1512,0.868,0.8724,CRITICAL,0.7288,0.6329,2.7299,0.0836,0.7143,nswdemand;nswprice;transfer;vicdemand;vicprice,1.8922,0.3955,6,True
+6,1512,0.8724,0.8769,CRITICAL,0.7247,0.5886,3.0129,0.0877,0.7143,nswdemand;nswprice;transfer;vicdemand;vicprice,1.4895,0.4471,7,True
+7,1512,0.8769,0.8812,CRITICAL,0.6266,0.6164,2.1788,0.1858,0.5714,nswdemand;nswprice;vicdemand;vicprice,0.2356,0.4299,8,True
+8,1512,0.8812,0.8893,CRITICAL,0.7598,0.752,1.255,0.0526,0.4286,nswdemand;nswprice;vicprice,0.2182,0.3333,9,True
+9,1512,0.8893,0.8937,STABLE,0.8125,0.7586,1.1165,-0.0001,0.2857,nswprice;vicprice,0.1993,0.3525,0,True
+10,1512,0.8937,0.8981,WARNING,0.8645,0.7758,0.5299,-0.0521,0.4286,nswprice;vicdemand;vicprice,0.8829,0.4689,0,True
+11,1512,0.8981,0.9028,WARNING,0.9373,0.8552,0.3267,-0.1249,0.2857,nswprice;vicprice,1.3217,0.5483,0,True
+12,1512,0.9028,0.9073,WARNING,0.8979,0.8433,0.5362,-0.0855,0.4286,nswdemand;nswprice;vicprice,0.8238,0.4782,0,True
+13,1512,0.9073,0.9117,WARNING,0.8291,0.8095,0.6499,-0.0167,0.4286,nswdemand;nswprice;vicprice,0.5955,0.3948,0,True
+14,1488,0.9118,1.0,WARNING,0.8106,0.7755,0.7,0.0018,0.4286,nswdemand;nswprice;vicprice,0.6783,0.4241,0,True

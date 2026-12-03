@@ -1,0 +1,686 @@
+[
+  {
+    "batch": 0,
+    "rows": 1512,
+    "time_start": 0.4564,
+    "time_end": 0.4608,
+    "status": "CRITICAL",
+    "reasons": [
+      "ROC AUC dropped 0.231 from the reference 0.812 (critical at 0.05)",
+      "43% of features drifted (warning at 30%): nswdemand, nswprice, vicprice"
+    ],
+    "feature_psi": {
+      "period": 0.0004,
+      "nswprice": 1.126,
+      "nswdemand": 0.5448,
+      "vicprice": 0.936,
+      "vicdemand": 0.2497,
+      "transfer": 0.1516,
+      "day": 0.0189
+    },
+    "feature_ks": {
+      "period": 0.0207,
+      "nswprice": 0.4357,
+      "nswdemand": 0.2886,
+      "vicprice": 0.3681,
+      "vicdemand": 0.1647,
+      "transfer": 0.1396
+    },
+    "drifted_features": [
+      "nswdemand",
+      "nswprice",
+      "vicprice"
+    ],
+    "drifted_share": 0.4286,
+    "prediction_psi": 0.1316,
+    "metrics": {
+      "roc_auc": 0.5819,
+      "accuracy": 0.6495,
+      "log_loss": 1.9829
+    },
+    "auc_drop": 0.2305,
+    "positive_rate": 0.3975,
+    "consecutive_critical": 1,
+    "retraining_recommended": false,
+    "retraining_first_recommended_at_batch": null
+  },
+  {
+    "batch": 1,
+    "rows": 1512,
+    "time_start": 0.4608,
+    "time_end": 0.4656,
+    "status": "CRITICAL",
+    "reasons": [
+      "71% of features drifted (critical at 50%): nswdemand, nswprice, transfer, vicdemand, vicprice"
+    ],
+    "feature_psi": {
+      "period": 0.0001,
+      "nswprice": 1.4015,
+      "nswdemand": 1.2207,
+      "vicprice": 1.1618,
+      "vicdemand": 2.3532,
+      "transfer": 0.7501,
+      "day": 0.0047
+    },
+    "feature_ks": {
+      "period": 0.0264,
+      "nswprice": 0.4351,
+      "nswdemand": 0.4373,
+      "vicprice": 0.3474,
+      "vicdemand": 0.3795,
+      "transfer": 0.2761
+    },
+    "drifted_features": [
+      "nswdemand",
+      "nswprice",
+      "transfer",
+      "vicdemand",
+      "vicprice"
+    ],
+    "drifted_share": 0.7143,
+    "prediction_psi": 0.1858,
+    "metrics": {
+      "roc_auc": 0.8144,
+      "accuracy": 0.7474,
+      "log_loss": 0.9567
+    },
+    "auc_drop": -0.002,
+    "positive_rate": 0.3935,
+    "consecutive_critical": 2,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 2,
+    "rows": 1512,
+    "time_start": 0.4656,
+    "time_end": 0.47,
+    "status": "CRITICAL",
+    "reasons": [
+      "71% of features drifted (critical at 50%): nswdemand, nswprice, transfer, vicdemand, vicprice",
+      "prediction PSI 0.298 (warning at 0.25)"
+    ],
+    "feature_psi": {
+      "period": 0.0004,
+      "nswprice": 0.8285,
+      "nswdemand": 0.7362,
+      "vicprice": 0.8365,
+      "vicdemand": 0.7748,
+      "transfer": 0.3118,
+      "day": 0.0189
+    },
+    "feature_ks": {
+      "period": 0.0207,
+      "nswprice": 0.2942,
+      "nswdemand": 0.3615,
+      "vicprice": 0.218,
+      "vicdemand": 0.3481,
+      "transfer": 0.1655
+    },
+    "drifted_features": [
+      "nswdemand",
+      "nswprice",
+      "transfer",
+      "vicdemand",
+      "vicprice"
+    ],
+    "drifted_share": 0.7143,
+    "prediction_psi": 0.2982,
+    "metrics": {
+      "roc_auc": 0.8499,
+      "accuracy": 0.6369,
+      "log_loss": 1.221
+    },
+    "auc_drop": -0.0375,
+    "positive_rate": 0.418,
+    "consecutive_critical": 3,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 3,
+    "rows": 1512,
+    "time_start": 0.47,
+    "time_end": 0.4744,
+    "status": "CRITICAL",
+    "reasons": [
+      "ROC AUC dropped 0.034 from the reference 0.812 (warning at 0.02)",
+      "57% of features drifted (critical at 50%): nswdemand, nswprice, vicdemand, vicprice",
+      "prediction PSI 0.463 (warning at 0.25)"
+    ],
+    "feature_psi": {
+      "period": 0.0001,
+      "nswprice": 1.8646,
+      "nswdemand": 0.8104,
+      "vicprice": 1.4684,
+      "vicdemand": 1.0173,
+      "transfer": 0.1918,
+      "day": 0.014
+    },
+    "feature_ks": {
+      "period": 0.0264,
+      "nswprice": 0.5832,
+      "nswdemand": 0.3791,
+      "vicprice": 0.5039,
+      "vicdemand": 0.3918,
+      "transfer": 0.1907
+    },
+    "drifted_features": [
+      "nswdemand",
+      "nswprice",
+      "vicdemand",
+      "vicprice"
+    ],
+    "drifted_share": 0.5714,
+    "prediction_psi": 0.4632,
+    "metrics": {
+      "roc_auc": 0.778,
+      "accuracy": 0.6303,
+      "log_loss": 1.9958
+    },
+    "auc_drop": 0.0344,
+    "positive_rate": 0.3988,
+    "consecutive_critical": 4,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 4,
+    "rows": 1512,
+    "time_start": 0.4745,
+    "time_end": 0.868,
+    "status": "CRITICAL",
+    "reasons": [
+      "ROC AUC dropped 0.056 from the reference 0.812 (critical at 0.05)",
+      "71% of features drifted (critical at 50%): nswdemand, nswprice, transfer, vicdemand, vicprice",
+      "prediction PSI 0.335 (warning at 0.25)"
+    ],
+    "feature_psi": {
+      "period": 0.0004,
+      "nswprice": 1.2298,
+      "nswdemand": 0.8573,
+      "vicprice": 0.8566,
+      "vicdemand": 0.4617,
+      "transfer": 0.3007,
+      "day": 0.0297
+    },
+    "feature_ks": {
+      "period": 0.0207,
+      "nswprice": 0.4244,
+      "nswdemand": 0.4199,
+      "vicprice": 0.3833,
+      "vicdemand": 0.279,
+      "transfer": 0.1868
+    },
+    "drifted_features": [
+      "nswdemand",
+      "nswprice",
+      "transfer",
+      "vicdemand",
+      "vicprice"
+    ],
+    "drifted_share": 0.7143,
+    "prediction_psi": 0.3348,
+    "metrics": {
+      "roc_auc": 0.7566,
+      "accuracy": 0.6733,
+      "log_loss": 1.8585
+    },
+    "auc_drop": 0.0558,
+    "positive_rate": 0.4134,
+    "consecutive_critical": 5,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 5,
+    "rows": 1512,
+    "time_start": 0.868,
+    "time_end": 0.8724,
+    "status": "CRITICAL",
+    "reasons": [
+      "ROC AUC dropped 0.084 from the reference 0.812 (critical at 0.05)",
+      "71% of features drifted (critical at 50%): nswdemand, nswprice, transfer, vicdemand, vicprice",
+      "prediction PSI 1.892 (warning at 0.25)"
+    ],
+    "feature_psi": {
+      "period": 0.0001,
+      "nswprice": 1.9619,
+      "nswdemand": 0.3433,
+      "vicprice": 1.9142,
+      "vicdemand": 0.3181,
+      "transfer": 1.381,
+      "day": 0.0085
+    },
+    "feature_ks": {
+      "period": 0.0264,
+      "nswprice": 0.5706,
+      "nswdemand": 0.2707,
+      "vicprice": 0.6214,
+      "vicdemand": 0.23,
+      "transfer": 0.4903
+    },
+    "drifted_features": [
+      "nswdemand",
+      "nswprice",
+      "transfer",
+      "vicdemand",
+      "vicprice"
+    ],
+    "drifted_share": 0.7143,
+    "prediction_psi": 1.8922,
+    "metrics": {
+      "roc_auc": 0.7288,
+      "accuracy": 0.6329,
+      "log_loss": 2.7299
+    },
+    "auc_drop": 0.0836,
+    "positive_rate": 0.3955,
+    "consecutive_critical": 6,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 6,
+    "rows": 1512,
+    "time_start": 0.8724,
+    "time_end": 0.8769,
+    "status": "CRITICAL",
+    "reasons": [
+      "ROC AUC dropped 0.088 from the reference 0.812 (critical at 0.05)",
+      "71% of features drifted (critical at 50%): nswdemand, nswprice, transfer, vicdemand, vicprice",
+      "prediction PSI 1.489 (warning at 0.25)"
+    ],
+    "feature_psi": {
+      "period": 0.0004,
+      "nswprice": 1.9737,
+      "nswdemand": 0.327,
+      "vicprice": 1.7705,
+      "vicdemand": 0.2555,
+      "transfer": 0.5544,
+      "day": 0.0108
+    },
+    "feature_ks": {
+      "period": 0.0207,
+      "nswprice": 0.5676,
+      "nswdemand": 0.2654,
+      "vicprice": 0.5828,
+      "vicdemand": 0.2165,
+      "transfer": 0.3312
+    },
+    "drifted_features": [
+      "nswdemand",
+      "nswprice",
+      "transfer",
+      "vicdemand",
+      "vicprice"
+    ],
+    "drifted_share": 0.7143,
+    "prediction_psi": 1.4895,
+    "metrics": {
+      "roc_auc": 0.7247,
+      "accuracy": 0.5886,
+      "log_loss": 3.0129
+    },
+    "auc_drop": 0.0877,
+    "positive_rate": 0.4471,
+    "consecutive_critical": 7,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 7,
+    "rows": 1512,
+    "time_start": 0.8769,
+    "time_end": 0.8812,
+    "status": "CRITICAL",
+    "reasons": [
+      "ROC AUC dropped 0.186 from the reference 0.812 (critical at 0.05)",
+      "57% of features drifted (critical at 50%): nswdemand, nswprice, vicdemand, vicprice"
+    ],
+    "feature_psi": {
+      "period": 0.0001,
+      "nswprice": 1.0783,
+      "nswdemand": 1.5202,
+      "vicprice": 0.7903,
+      "vicdemand": 0.949,
+      "transfer": 0.1507,
+      "day": 0.0128
+    },
+    "feature_ks": {
+      "period": 0.0264,
+      "nswprice": 0.4254,
+      "nswdemand": 0.3562,
+      "vicprice": 0.3591,
+      "vicdemand": 0.2588,
+      "transfer": 0.1239
+    },
+    "drifted_features": [
+      "nswdemand",
+      "nswprice",
+      "vicdemand",
+      "vicprice"
+    ],
+    "drifted_share": 0.5714,
+    "prediction_psi": 0.2356,
+    "metrics": {
+      "roc_auc": 0.6266,
+      "accuracy": 0.6164,
+      "log_loss": 2.1788
+    },
+    "auc_drop": 0.1858,
+    "positive_rate": 0.4299,
+    "consecutive_critical": 8,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 8,
+    "rows": 1512,
+    "time_start": 0.8812,
+    "time_end": 0.8893,
+    "status": "CRITICAL",
+    "reasons": [
+      "ROC AUC dropped 0.053 from the reference 0.812 (critical at 0.05)",
+      "43% of features drifted (warning at 30%): nswdemand, nswprice, vicprice"
+    ],
+    "feature_psi": {
+      "period": 0.0004,
+      "nswprice": 1.4397,
+      "nswdemand": 0.6872,
+      "vicprice": 1.3472,
+      "vicdemand": 0.1299,
+      "transfer": 0.2005,
+      "day": 0.0105
+    },
+    "feature_ks": {
+      "period": 0.0207,
+      "nswprice": 0.4761,
+      "nswdemand": 0.2985,
+      "vicprice": 0.4248,
+      "vicdemand": 0.0925,
+      "transfer": 0.1447
+    },
+    "drifted_features": [
+      "nswdemand",
+      "nswprice",
+      "vicprice"
+    ],
+    "drifted_share": 0.4286,
+    "prediction_psi": 0.2182,
+    "metrics": {
+      "roc_auc": 0.7598,
+      "accuracy": 0.752,
+      "log_loss": 1.255
+    },
+    "auc_drop": 0.0526,
+    "positive_rate": 0.3333,
+    "consecutive_critical": 9,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 9,
+    "rows": 1512,
+    "time_start": 0.8893,
+    "time_end": 0.8937,
+    "status": "STABLE",
+    "reasons": [],
+    "feature_psi": {
+      "period": 0.0001,
+      "nswprice": 1.0393,
+      "nswdemand": 0.0591,
+      "vicprice": 0.8325,
+      "vicdemand": 0.193,
+      "transfer": 0.1693,
+      "day": 0.0179
+    },
+    "feature_ks": {
+      "period": 0.0264,
+      "nswprice": 0.2283,
+      "nswdemand": 0.0789,
+      "vicprice": 0.1961,
+      "vicdemand": 0.1266,
+      "transfer": 0.1264
+    },
+    "drifted_features": [
+      "nswprice",
+      "vicprice"
+    ],
+    "drifted_share": 0.2857,
+    "prediction_psi": 0.1993,
+    "metrics": {
+      "roc_auc": 0.8125,
+      "accuracy": 0.7586,
+      "log_loss": 1.1165
+    },
+    "auc_drop": -0.0001,
+    "positive_rate": 0.3525,
+    "consecutive_critical": 0,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 10,
+    "rows": 1512,
+    "time_start": 0.8937,
+    "time_end": 0.8981,
+    "status": "WARNING",
+    "reasons": [
+      "43% of features drifted (warning at 30%): nswprice, vicdemand, vicprice",
+      "prediction PSI 0.883 (warning at 0.25)"
+    ],
+    "feature_psi": {
+      "period": 0.0004,
+      "nswprice": 1.7864,
+      "nswdemand": 0.1183,
+      "vicprice": 1.2623,
+      "vicdemand": 0.4622,
+      "transfer": 0.0443,
+      "day": 0.0081
+    },
+    "feature_ks": {
+      "period": 0.0207,
+      "nswprice": 0.5736,
+      "nswdemand": 0.1583,
+      "vicprice": 0.494,
+      "vicdemand": 0.213,
+      "transfer": 0.071
+    },
+    "drifted_features": [
+      "nswprice",
+      "vicdemand",
+      "vicprice"
+    ],
+    "drifted_share": 0.4286,
+    "prediction_psi": 0.8829,
+    "metrics": {
+      "roc_auc": 0.8645,
+      "accuracy": 0.7758,
+      "log_loss": 0.5299
+    },
+    "auc_drop": -0.0521,
+    "positive_rate": 0.4689,
+    "consecutive_critical": 0,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 11,
+    "rows": 1512,
+    "time_start": 0.8981,
+    "time_end": 0.9028,
+    "status": "WARNING",
+    "reasons": [
+      "prediction PSI 1.322 (warning at 0.25)"
+    ],
+    "feature_psi": {
+      "period": 0.0001,
+      "nswprice": 2.1813,
+      "nswdemand": 0.0881,
+      "vicprice": 1.757,
+      "vicdemand": 0.1106,
+      "transfer": 0.07,
+      "day": 0.0175
+    },
+    "feature_ks": {
+      "period": 0.0264,
+      "nswprice": 0.6133,
+      "nswdemand": 0.1218,
+      "vicprice": 0.5664,
+      "vicdemand": 0.092,
+      "transfer": 0.0772
+    },
+    "drifted_features": [
+      "nswprice",
+      "vicprice"
+    ],
+    "drifted_share": 0.2857,
+    "prediction_psi": 1.3217,
+    "metrics": {
+      "roc_auc": 0.9373,
+      "accuracy": 0.8552,
+      "log_loss": 0.3267
+    },
+    "auc_drop": -0.1249,
+    "positive_rate": 0.5483,
+    "consecutive_critical": 0,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 12,
+    "rows": 1512,
+    "time_start": 0.9028,
+    "time_end": 0.9073,
+    "status": "WARNING",
+    "reasons": [
+      "43% of features drifted (warning at 30%): nswdemand, nswprice, vicprice",
+      "prediction PSI 0.824 (warning at 0.25)"
+    ],
+    "feature_psi": {
+      "period": 0.0004,
+      "nswprice": 1.0544,
+      "nswdemand": 1.6704,
+      "vicprice": 0.9505,
+      "vicdemand": 0.1347,
+      "transfer": 0.0439,
+      "day": 0.0108
+    },
+    "feature_ks": {
+      "period": 0.0207,
+      "nswprice": 0.4085,
+      "nswdemand": 0.397,
+      "vicprice": 0.3803,
+      "vicdemand": 0.1389,
+      "transfer": 0.08
+    },
+    "drifted_features": [
+      "nswdemand",
+      "nswprice",
+      "vicprice"
+    ],
+    "drifted_share": 0.4286,
+    "prediction_psi": 0.8238,
+    "metrics": {
+      "roc_auc": 0.8979,
+      "accuracy": 0.8433,
+      "log_loss": 0.5362
+    },
+    "auc_drop": -0.0855,
+    "positive_rate": 0.4782,
+    "consecutive_critical": 0,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 13,
+    "rows": 1512,
+    "time_start": 0.9073,
+    "time_end": 0.9117,
+    "status": "WARNING",
+    "reasons": [
+      "43% of features drifted (warning at 30%): nswdemand, nswprice, vicprice",
+      "prediction PSI 0.595 (warning at 0.25)"
+    ],
+    "feature_psi": {
+      "period": 0.0001,
+      "nswprice": 0.8461,
+      "nswdemand": 2.7462,
+      "vicprice": 0.8246,
+      "vicdemand": 0.2171,
+      "transfer": 0.0774,
+      "day": 0.0128
+    },
+    "feature_ks": {
+      "period": 0.0264,
+      "nswprice": 0.3831,
+      "nswdemand": 0.4565,
+      "vicprice": 0.3545,
+      "vicdemand": 0.1387,
+      "transfer": 0.1158
+    },
+    "drifted_features": [
+      "nswdemand",
+      "nswprice",
+      "vicprice"
+    ],
+    "drifted_share": 0.4286,
+    "prediction_psi": 0.5955,
+    "metrics": {
+      "roc_auc": 0.8291,
+      "accuracy": 0.8095,
+      "log_loss": 0.6499
+    },
+    "auc_drop": -0.0167,
+    "positive_rate": 0.3948,
+    "consecutive_critical": 0,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  },
+  {
+    "batch": 14,
+    "rows": 1488,
+    "time_start": 0.9118,
+    "time_end": 1.0,
+    "status": "WARNING",
+    "reasons": [
+      "43% of features drifted (warning at 30%): nswdemand, nswprice, vicprice",
+      "prediction PSI 0.678 (warning at 0.25)"
+    ],
+    "feature_psi": {
+      "period": 0.0,
+      "nswprice": 0.9576,
+      "nswdemand": 0.8337,
+      "vicprice": 0.8845,
+      "vicdemand": 0.2413,
+      "transfer": 0.2252,
+      "day": 0.0137
+    },
+    "feature_ks": {
+      "period": 0.0216,
+      "nswprice": 0.4023,
+      "nswdemand": 0.3535,
+      "vicprice": 0.376,
+      "vicdemand": 0.1657,
+      "transfer": 0.1943
+    },
+    "drifted_features": [
+      "nswdemand",
+      "nswprice",
+      "vicprice"
+    ],
+    "drifted_share": 0.4286,
+    "prediction_psi": 0.6783,
+    "metrics": {
+      "roc_auc": 0.8106,
+      "accuracy": 0.7755,
+      "log_loss": 0.7
+    },
+    "auc_drop": 0.0018,
+    "positive_rate": 0.4241,
+    "consecutive_critical": 0,
+    "retraining_recommended": true,
+    "retraining_first_recommended_at_batch": 1
+  }
+]
