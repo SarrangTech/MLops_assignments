@@ -1,0 +1,82 @@
+name: Lab 6 CI
+
+on:
+  push:
+    paths:
+      - "lab6-model-monitoring/**"
+      - ".github/workflows/lab6-ci.yml"
+  pull_request:
+    paths:
+      - "lab6-model-monitoring/**"
+      - ".github/workflows/lab6-ci.yml"
+  schedule:
+    # Weekly smoke run (Mondays 06:23 UTC) so a silent breakage in the
+    # monitoring pipeline shows up without waiting for the next push.
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: lab6-model-monitoring
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install ruff==0.17.3
+      - name: Lint
+        run: ruff check .
+      - name: Train the model
+        run: python -m src.train
+      - name: Run tests
+        run: python -m pytest -q
+
+  monitoring-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Train the model
+        run: python -m src.train
+      - name: Replay the production stream
+        run: python -m src.run_monitoring
+      - name: Assert the monitor detected drift
+        run: |
+          python - << 'PYEOF'
+          import json
+          from pathlib import Path
+
+          ledger = json.loads(
+              Path("reports/monitoring_ledger.json").read_text()
+          )
+          assert len(ledger) == 15, f"expected 15 batches, got {len(ledger)}"
+          statuses = {entry["status"] for entry in ledger}
+          assert statuses - {"STABLE"}, "monitor detected nothing at all"
+          assert any(
+              entry["retraining_recommended"] for entry in ledger
+          ), "retraining rule never fired on a known-drift stream"
+          for chart in (
+              "performance_timeline.svg",
+              "drift_timeline.svg",
+              "worst_batch_psi.svg",
+          ):
+              assert (Path("reports/charts") / chart).exists(), chart
+          print("monitoring replay verified:", statuses)
+          PYEOF
